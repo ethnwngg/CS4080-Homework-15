@@ -1,0 +1,29 @@
+fun compute(limit) {
+    var i = 0;
+    var total = 5;
+    var shift = 3;
+
+    while (i < limit) {
+        total = total + (i * shift) - (i / 3) + 7;
+
+        if (total > 800000) {
+            total = total - 500000;
+            shift = shift + 2;
+        } else {
+            shift = shift + 1;
+        }
+
+        if (shift > 40 and total < 300000) {
+            shift = 2;
+        }
+
+        i = i + 1;
+    }
+
+    return total + shift;
+}
+
+var start = clock();
+var answer = compute(35000000);
+print clock() - start;
+print answer;
