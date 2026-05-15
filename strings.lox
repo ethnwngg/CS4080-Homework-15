@@ -1,0 +1,14 @@
+fun build(n) {
+  var s = "";
+  var i = 0;
+  while (i < n) {
+    s = s + "x";
+    i = i + 1;
+  }
+  return s;
+}
+
+var start = clock();
+var result = build(200000);
+print clock() - start;
+print result.length;
